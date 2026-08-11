@@ -1,0 +1,8 @@
+torch
+torchvision
+timm
+transformers
+matplotlib
+numpy
+pillow
+opencv-python

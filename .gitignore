@@ -1,0 +1,17 @@
+# .gitignore
+
+__pycache__/
+*.pyc
+
+.venv/
+
+*.pth
+*.pt
+
+data/
+datasets/raw/
+
+results/
+*.png
+
+.ipynb_checkpoints/
