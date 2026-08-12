@@ -18,10 +18,10 @@ class ViTGradCAM:
 
             self.activations = output
 
-            # Save gradient of the activation
-            output.register_hook(
-                self._save_gradient
-            )
+            if output.requires_grad:
+                output.register_hook(
+                    self._save_gradient
+                )
 
         self.target_layer.register_forward_hook(
             forward_hook
@@ -33,6 +33,9 @@ class ViTGradCAM:
 
     def generate(self, image, target_class=None):
 
+        self.activations = None
+        self.gradients = None
+        
         self.model.zero_grad()
 
         # Forward
